@@ -1,1 +1,1 @@
-# my-ai-studio
+api/generate.js
