@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #09090f;
+  color: #f5f5f7;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 245px;
+  background: #11111b;
+  border-right: 1px solid #292938;
+  padding: 25px 18px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #b69aff;
+  margin-bottom: 38px;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu-title {
+  color: #77778b;
+  font-size: 11px;
+  margin: 25px 10px 12px;
+  letter-spacing: 1.5px;
+}
+
+.nav {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  color: #aaaabc;
+  text-decoration: none;
+  border-radius: 9px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+}
+
+.nav:hover, .nav.active {
+  background: #28213e;
+  color: #c4a8ff;
+}
+
+.sidebar-bottom {
+  margin-top: 65px;
+  padding: 15px;
+  background: #1b1928;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  border-bottom: 1px solid #292938;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+}
+
+.topbar h3 {
+  font-size: 16px;
+}
+
+.profile {
+  background: #29213d;
+  color: #c9b3ff;
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+.content {
+  max-width: 1050px;
+  padding: 40px 35px;
+  margin: auto;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #9696a9;
+  line-height: 1.6;
+}
+
+/* CREATION PANEL */
+.panel {
+  background: #14141f;
+  border: 1px solid #292938;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  color: #c4c4d2;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+textarea, select {
+  width: 100%;
+  background: #0d0d16;
+  color: white;
+  border: 1px solid #333344;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 125px;
+  line-height: 1.6;
+}
+
+textarea:focus, select:focus {
+  border-color: #9365ed;
+}
+
+.counter {
+  text-align: right;
+  color: #77778b;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 23px;
+}
+
+.setting {
+  min-width: 0;
+}
+
+.upload {
+  border: 1px dashed #55516c;
+  background: #10101a;
+  padding: 17px;
+  text-align: center;
+  border-radius: 10px;
+  margin-top: 22px;
+  color: #bcb3d1;
+  font-size: 13px;
+}
+
+.upload input {
+  display: block;
+  margin: 12px auto 0;
+  max-width: 100%;
+}
+
+#imagePreview {
+  max-width: 100%;
+  max-height: 180px;
+  margin-top: 12px;
+  border-radius: 8px;
+  display: none;
+}
+
+.generate {
+  width: 100%;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #7442d7, #a45be8);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 23px;
+}
+
+.generate:hover {
+  opacity: 0.9;
+}
+
+#status {
+  margin-top: 15px;
+  color: #c8afff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* EXAMPLES */
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.example {
+  background: #1d1c2a;
+  border: 1px solid #302e41;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  color: #d4d0e4;
+  text-align: left;
+}
+
+.example:hover {
+  border-color: #9769ed;
+  background: #272038;
+}
+
+.example strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #c7aaff;
+}
+
+.example small {
+  color: #9996ab;
+  line-height: 1.5;
+}
+
+/* HISTORY */
+.history {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid #292938;
+  color: #aaaabc;
+  font-size: 13px;
+}
+
+.history:last-child {
+  border: none;
+}
+
+.hidden {
+  display: none;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+@media(max-width: 750px) {
+  .sidebar {
+    width: 75px;
+    padding: 20px 8px;
+  }
+
+  .logo {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .nav {
+    font-size: 11px;
+    text-align: center;
+    padding: 12px 3px;
+  }
+
+  .menu-title, .sidebar-bottom {
+    display: none;
+  }
+
+  .content {
+    padding: 25px 15px;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .settings, .examples {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+}
+
+#result video {
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+  background: #000;
+  margin-top: 15px;
+}
+#result a, .history a {
+  color: #c4a8ff;
+  font-size: 13px;
+}
+.generate:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+#status.error {
+  color: #ff8a8a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">✦ <span>My AI Studio</span></div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <button class="nav active" onclick="showPage('create',this)">
+      ✨ Create Video
+    </button>
+
+    <button class="nav" onclick="showPage('history',this)">
+      🎬 My Videos
+    </button>
+
+    <div class="menu-title">ACCOUNT</div>
+
+    <button class="nav" onclick="showPage('settings',this)">
+      ⚙ Settings
+    </button>
+
+    <div class="sidebar-bottom">
+      <strong>My AI Studio</strong><br>
+      Your personal AI video creation workspace.
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h3>AI Video Workspace</h3>
+      <div class="profile">● My Account</div>
+    </header>
+
+    <div class="content">
+
+      <!-- CREATE PAGE -->
+      <section id="create" class="page active">
+
+        <div class="welcome">
+          <h1>Create Amazing AI Videos ✨</h1>
+          <p>Turn your imagination into videos with AI.</p>
+        </div>
+
+        <div class="panel">
+          <h2>🎥 Create a New Video</h2>
+
+          <label class="label">Describe your video</label>
+
+          <textarea id="prompt"
+          maxlength="2000"
+          oninput="countCharacters()"
+          placeholder="Example: A beautiful cinematic view of a futuristic city at night, flying cars, neon lights, realistic details..."></textarea>
+
+          <div class="counter">
+            <span id="count">0</span> / 2000 characters
+          </div>
+
+          <div class="settings">
+
+            <div class="setting">
+              <label class="label">AI Model</label>
+              <select id="model">
+                <option>Choose a model</option>
+                <option>Text to Video</option>
+                <option>Image to Video</option>
+              </select>
+            </div>
+
+            <div class="setting">
+              <label class="label">Duration</label>
+              <select id="duration">
+                <option>5 seconds</option>
+                <option>10 seconds</option>
+              </select>
+            </div>
+
+            <div class="setting">
+              <label class="label">Aspect Ratio</label>
+              <select id="ratio">
+                <option>9:16 - Vertical</option>
+                <option>16:9 - Landscape</option>
+                <option>1:1 - Square</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="upload">
+            <strong>📁 Upload a reference image</strong>
+            <p>Choose an image to use as a video reference.</p>
+            <input type="file" id="imageInput" accept="image/*"
+              onchange="previewImage(event)">
+            <img id="imagePreview" alt="Image preview">
+          </div>
+
+          <button class="generate" onclick="generateVideo()">
+            ✨ Generate Video
+          </button>
+
+          <p id="status"></p>
+          <div id="result"></div>
+
+        </div>
+
+        <div class="panel">
+          <h2>💡 Try These Prompts</h2>
+
+          <div class="examples">
+
+            <button class="example"
+              onclick="usePrompt('A mysterious deep ocean with a giant octopus, cinematic lighting, realistic underwater scene.')">
+              <strong>🌊 Ocean Mystery</strong>
+              <small>Discover the secrets of the deep ocean.</small>
+            </button>
+
+            <button class="example"
+              onclick="usePrompt('A futuristic city with flying cars, beautiful neon lights and cinematic atmosphere.')">
+              <strong>🚀 Future City</strong>
+              <small>Explore a city of the future.</small>
+            </button>
+
+            <button class="example"
+              onclick="usePrompt('A cinematic wildlife documentary showing a lion walking through a beautiful African savanna at sunset.')">
+              <strong>🦁 Wildlife</strong>
+              <small>Explore amazing wildlife scenes.</small>
+            </button>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- HISTORY PAGE -->
+      <section id="history" class="page">
+        <div class="welcome">
+          <h1>My Videos 🎬</h1>
+          <p>Your video creation workspace.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Video History</h2>
+          <div id="historyList" style="color:#999;font-size:14px;line-height:1.7">Inum video ethuvum generate pannala.</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section id="settings" class="page">
+        <div class="welcome">
+          <h1>Settings ⚙</h1>
+          <p>Manage your studio preferences.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Studio Information</h2>
+          <label class="label">Website Name</label>
+          <input value="My AI Studio" disabled
+            style="width:100%;padding:13px;background:#0d0d16;color:white;border:1px solid #333;border-radius:9px">
+          <p style="color:#999;font-size:13px;margin-top:18px">
+            More settings will be added in future versions.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+function showPage(page, button) {
+  document.querySelectorAll(".page").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+function countCharacters() {
+  const value = document.getElementById("prompt").value;
+  document.getElementById("count").textContent = value.length;
+}
+
+function usePrompt(value) {
+  document.getElementById("prompt").value = value;
+  countCharacters();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+let imageDataUrl = null;
+
+function previewImage(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById("imagePreview");
+  const status = document.getElementById("status");
+  imageDataUrl = null;
+
+  if (!file) {
+    preview.style.display = "none";
+    return;
+  }
+
+  if (file.size > 2.5 * 1024 * 1024) {
+    status.className = "error";
+    status.textContent = "Image 2.5MB-ku kammi-a irukkanum.";
+    event.target.value = "";
+    preview.style.display = "none";
+    return;
+  }
+
+  status.className = "";
+  status.textContent = "";
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  const reader = new FileReader();
+  reader.onload = () => { imageDataUrl = reader.result; };
+  reader.readAsDataURL(file);
+}
+
+function setStatus(text, isError) {
+  const status = document.getElementById("status");
+  status.className = isError ? "error" : "";
+  status.textContent = text;
+}
+
+function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+
+async function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const model = document.getElementById("model").value;
+  const duration = parseInt(document.getElementById("duration").value) || 5;
+  const ratio = document.getElementById("ratio").value.split(" ")[0];
+  const btn = document.querySelector(".generate");
+  const result = document.getElementById("result");
+
+  if (!prompt) {
+    setStatus("Please enter a video description first.", true);
+    return;
+  }
+
+  const useImage = model === "Image to Video";
+  if (model !== "Text to Video" && !useImage) {
+    setStatus("AI Model select pannu (Text to Video allathu Image to Video).", true);
+    return;
+  }
+  if (useImage && !imageDataUrl) {
+    setStatus("Image to Video-ku reference image upload pannanum.", true);
+    return;
+  }
+
+  result.innerHTML = "";
+  btn.disabled = true;
+  setStatus("Request anupuren...");
+
+  try {
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt,
+        duration,
+        aspectRatio: ratio,
+        imageDataUrl: useImage ? imageDataUrl : null
+      })
+    });
+    const job = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(job.error || "Generate fail aachu (" + res.status + ")");
+
+    setStatus("Queue-la irukku...");
+
+    for (let i = 0; i < 150; i++) {
+      await sleep(4000);
+      const sres = await fetch("/api/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statusUrl: job.statusUrl, responseUrl: job.responseUrl })
+      });
+      const s = await sres.json().catch(() => ({}));
+      if (!sres.ok) throw new Error(s.error || "Status check fail aachu (" + sres.status + ")");
+
+      if (s.status === "COMPLETED") {
+        if (!s.videoUrl) throw new Error("Video URL kedaikala.");
+        showVideo(s.videoUrl);
+        saveHistory(prompt, s.videoUrl);
+        setStatus("Video ready! ✅");
+        return;
+      }
+      setStatus(s.status === "IN_PROGRESS"
+        ? "Video generate aagudhu... (1-3 nimisham aagalaam, page-a close pannaadha)"
+        : "Queue-la irukku...");
+    }
+    throw new Error("Romba neram aachu. Konjam apparam try pannu.");
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showVideo(url) {
+  const result = document.getElementById("result");
+  result.innerHTML = "";
+  const v = document.createElement("video");
+  v.src = url;
+  v.controls = true;
+  v.autoplay = true;
+  v.loop = true;
+  v.playsInline = true;
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noreferrer";
+  a.textContent = "⬇ Download / Open video";
+  a.style.display = "inline-block";
+  a.style.marginTop = "10px";
+  result.appendChild(v);
+  result.appendChild(a);
+}
+
+function saveHistory(prompt, url) {
+  try {
+    const list = JSON.parse(localStorage.getItem("videos") || "[]");
+    list.unshift({ prompt, url, date: new Date().toLocaleString() });
+    localStorage.setItem("videos", JSON.stringify(list.slice(0, 20)));
+  } catch (e) {}
+  renderHistory();
+}
+
+function renderHistory() {
+  const box = document.getElementById("historyList");
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("videos") || "[]"); } catch (e) {}
+  if (!list.length) {
+    box.textContent = "Inum video ethuvum generate pannala.";
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "history";
+    const t = document.createElement("span");
+    t.textContent = item.prompt.slice(0, 70) + (item.prompt.length > 70 ? "…" : "") + "  (" + item.date + ")";
+    const a = document.createElement("a");
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noreferrer";
+    a.textContent = "▶ Open";
+    row.appendChild(t);
+    row.appendChild(a);
+    box.appendChild(row);
+  });
+}
+
+renderHistory();
+</script>
+
+</body>
+</html>
+
